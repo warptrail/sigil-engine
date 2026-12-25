@@ -1,0 +1,1 @@
+{"name":"sigil-engine","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test test.mjs"},"dependencies":{"gifenc":"^1.0.3"},"devDependencies":{"esbuild":"^0.28.2"}}

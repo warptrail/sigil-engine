@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sigil · Loop studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17131f;color:#f5eff8;font:16px system-ui;min-height:100svh;display:grid;place-items:center}
+main{display:grid;grid-template-columns:minmax(0,520px) 300px;align-items:center;gap:5vw;padding:4vw}
+svg{display:block;width:100%}
+small,output{color:#80e3ee;font:12px monospace;letter-spacing:.1em}
+h1{font-size:46px;letter-spacing:-.05em;margin:6px 0 24px}
+fieldset{padding:0;margin:0;border:none;display:grid;gap:16px;grid-template-columns:1fr 1fr;min-width:0}
+label{font-size:13px;color:#c3b9cd;min-width:0}
+input,select,button,a{display:block;width:100%;padding:12px;border-radius:9px;background:#2a2038;color:inherit;font:15px system-ui;border:1px solid #52455f;margin-top:6px}
+button,a{cursor:pointer;text-align:center;text-decoration:none;color:#f5eff8}
+button:hover,a:hover{border-color:#c4f16b}
+.wide,select#size{grid-column:1/-1}
+.seed{display:flex;gap:6px}
+.seed button{width:auto}
+#export,a{background:#c4f16b;color:#17131f;font-weight:700}
+[hidden]{display:none}
+output{display:block;margin-top:16px;min-height:30px;letter-spacing:0}
+@media(max-width:720px){main{grid-template-columns:minmax(0,340px);gap:12px}#preview{width:min(100%,36svh);margin:auto}h1{font-size:34px;margin-bottom:12px}}
+</style>
+<main>
+<div id="preview" aria-hidden="true"></div>
+<form>
+<small>CHRONOTRON / LOOP STUDIO</small>
+<h1>Star sigil</h1>
+<fieldset>
+<label class="wide">Seed · Unix seconds<span class="seed"><input id="seed" type="number" required min="0" max="9999999999"><button type="button" id="now">Now</button></span></label>
+<label>Duration<select id="seconds"><option value="3">3 seconds</option><option value="6" selected>6 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></label>
+<label>Frame rate<select id="fps"><option>10</option><option>20</option><option selected>25</option><option>50</option></select></label>
+<label class="wide">GIF dimensions<select id="size"><option value="256">256 × 256</option><option value="512" selected>512 × 512</option><option value="1024">1024 × 1024</option></select></label>
+<button type="button" id="play">Pause</button><button id="export">Export GIF</button>
+</fieldset>
+<a hidden>Save GIF</a><output aria-live="polite"></output>
+</form></main>
