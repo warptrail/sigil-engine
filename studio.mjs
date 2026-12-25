@@ -1,3 +1,4 @@
+import {setupCalendar} from './calendar.mjs';
 import {createLoop, frameSVG} from './engine.ts';
 import {encodeLoop} from './encode.mjs';
 const $ = selector => document.querySelector(selector);
@@ -5,6 +6,7 @@ const form = $('form'), save = $('a'), status = $('output');
 const value = id => Number($('#'+id).value);
 let loop, start, last, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function reset() {
+  displayMoment();
   if (save.href) URL.revokeObjectURL(save.href);
   save.hidden = true;
   status.value = '';
@@ -38,6 +40,7 @@ $('#now').onclick = () => {
   $('#seed').value = Math.floor(Date.now()/1000);
   reset();
 };
+const displayMoment = setupCalendar($("#seed"), reset);
 form.oninput = reset;
 $('#now').click();
 requestAnimationFrame(tick);

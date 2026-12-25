@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#17131f;color:#f5eff8;font:16px system-ui;min-height:100svh;display:grid;place-items:center}
-main{display:grid;grid-template-columns:minmax(0,520px) 300px;align-items:center;gap:5vw;padding:4vw}
+main{display:grid;grid-template-columns:minmax(0,520px) 336px;align-items:center;gap:5vw;padding:4vw}
 svg{display:block;width:100%}
 small,output{color:#80e3ee;font:12px monospace;letter-spacing:.1em}
 h1{font-size:46px;letter-spacing:-.05em;margin:6px 0 24px}
@@ -20,6 +20,26 @@ button:hover,a:hover{border-color:#c4f16b}
 [hidden]{display:none}
 output{display:block;margin-top:16px;min-height:30px;letter-spacing:0}
 @media(max-width:720px){main{grid-template-columns:minmax(0,340px);gap:12px}#preview{width:min(100%,36svh);margin:auto}h1{font-size:34px;margin-bottom:12px}}
+form,fieldset,.seed{min-width:0}
+#moment{flex:1;display:flex;align-items:center;gap:12px;text-align:left;min-width:0;background:linear-gradient(110deg,#352746,#241f34)}
+#moment svg{width:23px;color:#c4f16b;flex:none}
+#moment small{display:block;margin-top:4px;letter-spacing:.02em}
+.seedNumber{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
+#seed{color-scheme:dark;width:48%;margin:0;padding:6px;text-align:right;font:13px monospace}
+dialog{color-scheme:dark;color:inherit;background:#211a2c;border:1px solid #66527a;border-radius:20px;width:min(390px,95vw);padding:clamp(12px,4vw,24px);box-shadow:0 24px 80px #0008}
+dialog::backdrop{background:#0e0a18bf;backdrop-filter:blur(6px)}
+h2{margin:0 0 14px;font-size:24px}
+dialog input,dialog select,dialog button{min-width:0;padding:9px}
+nav,.row{display:grid;align-items:end;gap:6px;grid-template-columns:36px 1fr 78px 36px}
+.row{grid-template-columns:1.35fr 1fr;margin-top:12px}
+.week,#days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.week{color:#80e3ee;font:12px monospace;margin:18px 0 6px}
+#days button{border-radius:50%;background:none;border:1px solid transparent;aspect-ratio:1;padding:0;margin:0;font-size:14px}
+#days button:hover,#days [aria-current]{border-color:#80e3ee}
+#days [aria-pressed=true],#apply{background:#c4f16b;color:#17131f;font-weight:700}
+#problem{color:#ffb9bf;font-size:13px}
+#problem:empty{display:none}
+:focus-visible{outline:2px solid #80e3ee;outline-offset:1px}
 </style>
 <main>
 <div id="preview" aria-hidden="true"></div>
@@ -27,7 +47,13 @@ output{display:block;margin-top:16px;min-height:30px;letter-spacing:0}
 <small>CHRONOTRON / LOOP STUDIO</small>
 <h1>Star sigil</h1>
 <fieldset>
-<label class="wide">Seed · Unix seconds<span class="seed"><input id="seed" type="number" required min="0" max="9999999999"><button type="button" id="now">Now</button></span></label>
+<div class="wide">
+<div class="seed"><button type="button" id="moment" aria-haspopup="dialog" aria-label="Choose date and time">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18M9 16h6"/></svg>
+<span><strong id="dateLabel"></strong><small id="timeLabel"></small></span></button>
+<button type="button" id="now">Now</button></div>
+<label class="seedNumber">Seed · Unix seconds<input id="seed" type="number" required min="-30610224000" max="253402300799"></label>
+</div>
 <label>Duration<select id="seconds"><option value="3">3 seconds</option><option value="6" selected>6 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></label>
 <label>Frame rate<select id="fps"><option>10</option><option>20</option><option selected>25</option><option>50</option></select></label>
 <label class="wide">GIF dimensions<select id="size"><option value="256">256 × 256</option><option value="512" selected>512 × 512</option><option value="1024">1024 × 1024</option></select></label>
@@ -35,3 +61,23 @@ output{display:block;margin-top:16px;min-height:30px;letter-spacing:0}
 </fieldset>
 <a hidden>Save GIF</a><output aria-live="polite"></output>
 </form></main>
+
+<dialog aria-labelledby="pickerTitle">
+<form id="picker">
+<h2 id="pickerTitle">Choose date &amp; time</h2>
+<nav aria-label="Calendar month">
+<button type="button" id="prev" aria-label="Previous month">‹</button>
+<select id="month" aria-label="Month"></select>
+<input id="year" aria-label="Year" type="number" min="1000" max="9999" required>
+<button type="button" id="next" aria-label="Next month">›</button>
+</nav>
+<div class="week" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+<div id="days"></div>
+<div class="row">
+<label>Time<input type="time" id="clock" step="1" required></label>
+<label>Time zone<select id="zone"><option value="local">Local</option><option value="utc">UTC</option></select></label>
+</div>
+<p role="alert" id="problem"></p>
+<div class="row"><button type="button" id="cancel">Cancel</button><button id="apply">Apply</button></div>
+</form>
+</dialog>
