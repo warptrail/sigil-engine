@@ -57,13 +57,20 @@ const ticks = Array.from({length:48}, (_, i) =>
   `<path d="${i % 4 ? 'M0 -42.5v1.3' : 'M0 -44v4'}" transform="rotate(${i * 7.5})" stroke="currentColor" stroke-width="${i % 4 ? .55 : 1.1}" opacity="${i % 4 ? .4 : .82}"/>`
 ).join('');
 
-export function dialMarkup(paths: ReturnType<typeof sigilPaths>) {
-  return `<circle r="44" fill="var(--bg)" stroke="currentColor" stroke-width=".7" opacity=".85"/>
+export const defaultColors = {
+  rim:'#c4f16b', primary:'#c4f16b', secondary:'#80e3ee', stars:'#f5eff8', background:'#17131f'
+};
+type Style = { colors?: Partial<typeof defaultColors>, transparent?: boolean };
+
+export function dialMarkup(paths: ReturnType<typeof sigilPaths>, style: Style = {}) {
+  const { transparent } = style;
+  const { background, primary, secondary, stars } = { ...defaultColors, ...style.colors };
+  return `<circle r="44" fill="${transparent ? 'none' : background}" stroke="currentColor" stroke-width=".7" opacity=".85"/>
   <circle r="39" stroke="currentColor" stroke-width=".5" opacity=".35"/>
   ${ticks}
-  <path data-sigil-layer="secondary" d="${paths.secondary}" stroke="var(--accent-secondary)" stroke-width="1.2" opacity=".85"/>
-  <path data-sigil-layer="primary" d="${paths.primary}" stroke="currentColor" stroke-width="1.55"/>
-  <path data-sigil-layer="stars" d="${paths.stars}" fill="var(--bg)" stroke="var(--text)" stroke-width=".95"/>`;
+  <path data-sigil-layer="secondary" d="${paths.secondary}" stroke="${secondary}" stroke-width="1.2" opacity=".85"/>
+  <path data-sigil-layer="primary" d="${paths.primary}" stroke="${primary}" stroke-width="1.55"/>
+  <path data-sigil-layer="stars" d="${paths.stars}" fill="${transparent ? stars : background}" stroke="${stars}" stroke-width=".95"/>`;
 }
 
 export function createLoop(seed: number, seconds = 6, fps = 25) {
@@ -80,9 +87,14 @@ export function createLoop(seed: number, seconds = 6, fps = 25) {
   return { count, delay:1000 / fps, frame };
 }
 
-export function frameSVG(paths: ReturnType<typeof sigilPaths>, size: number) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="-49 -49 98 98" fill="none" color="#c4f16b" stroke-linejoin="round" stroke-linecap="round">
-  <rect x="-49" y="-49" width="98" height="98" fill="#17131f"/>
-  ${dialMarkup(paths).replaceAll('var(--bg)', '#17131f').replaceAll('var(--accent-secondary)', '#80e3ee').replaceAll('var(--text)', '#f5eff8')}
+export function frameSVG(paths: ReturnType<typeof sigilPaths>, size: number, style: Style = {}) {
+  const colors = { ...defaultColors, ...style.colors };
+  if (!Object.values(colors).every(c => /^#[0-9a-f]{6}$/i.test(c))) throw new Error('Expected hex colors');
+  const backdrop = style.transparent ? '' : `<rect x="-49" y="-49" width="98" height="98" fill="${colors.background}"/>`;
+  // GIF has binary alpha. Give thin ticks and rings full coverage on clear backgrounds.
+  const dial = dialMarkup(paths, style);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="-49 -49 98 98" fill="none" color="${colors.rim}" stroke-linejoin="round" stroke-linecap="round">
+  ${backdrop}
+  ${style.transparent ? dial.replace(/ opacity="[^"]+"/g, '') : dial}
   </svg>`;
 }

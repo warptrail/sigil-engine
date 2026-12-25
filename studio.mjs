@@ -1,11 +1,23 @@
 import {setupCalendar} from './calendar.mjs';
-import {createLoop, frameSVG} from './engine.ts';
+import {createLoop, frameSVG, defaultColors} from './engine.ts';
 import {encodeLoop} from './encode.mjs';
 const $ = selector => document.querySelector(selector);
 const form = $('form'), save = $('a'), status = $('output');
 const value = id => Number($('#'+id).value);
 let loop, start, last, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function restoreColors() {
+  for (const [key, color] of Object.entries(defaultColors)) $('#'+key).value = color;
+}
+restoreColors();
+$('#restore').onclick = () => { restoreColors(); reset(); };
+function appearance() {
+  const colors = Object.fromEntries(Object.keys(defaultColors).map(key => [key, $('#'+key).value]));
+  return {colors, transparent: $('#transparent').checked};
+}
 function reset() {
+  const style = appearance();
+  $('#preview').classList.toggle('clear', style.transparent);
+  $('#background').disabled = style.transparent;
   displayMoment();
   if (save.href) URL.revokeObjectURL(save.href);
   save.hidden = true;
@@ -14,7 +26,7 @@ function reset() {
   loop = createLoop(value('seed'), value('seconds'), value('fps'));
   start = performance.now();
   last = 0;
-  $('#preview').innerHTML = frameSVG(loop.frame(0), value('size'));
+  $('#preview').innerHTML = frameSVG(loop.frame(0), value('size'), style);
   $('#preview svg').removeAttribute('height');
   status.value = loop.count + ' frames · repeats forever';
 }
@@ -57,9 +69,10 @@ form.onsubmit = async event => {
       const image = new Image();
       image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       await image.decode();
+      ctx.clearRect(0,0,size,size);
       ctx.drawImage(image,0,0);
       return ctx.getImageData(0,0,size,size).data;
-    }, (i,n) => status.value = 'Rendering ' + i + ' / ' + n);
+    }, (i,n) => status.value = 'Rendering ' + i + ' / ' + n, appearance());
     if (save.href) URL.revokeObjectURL(save.href);
     save.href = URL.createObjectURL(new Blob([bytes],{type:'image/gif'}));
     save.download = ['sigil',value('seed'),value('seconds')+'s',value('fps')+'fps',size].join('-')+'.gif';

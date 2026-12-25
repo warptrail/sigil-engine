@@ -40,6 +40,20 @@ nav,.row{display:grid;align-items:end;gap:6px;grid-template-columns:36px 1fr 78p
 #problem{color:#ffb9bf;font-size:13px}
 #problem:empty{display:none}
 :focus-visible{outline:2px solid #80e3ee;outline-offset:1px}
+#preview{border-radius:18px;overflow:hidden}
+#preview.clear{background:repeating-conic-gradient(#41394e 0 25%,#312b3d 0 50%) 0 0/26px 26px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.palette label{text-align:center;font-size:12px}
+.palette input{height:36px;padding:3px;cursor:pointer;background:transparent}
+.palette input::-webkit-color-swatch-wrapper{padding:0}
+.palette input::-webkit-color-swatch,.palette input::-moz-color-swatch{border:0;border-radius:5px}
+.palette input:disabled{opacity:.3;cursor:default}
+.options,.options label{display:flex;align-items:center;gap:8px}
+.options{justify-content:space-between;margin-top:10px}
+.options input{width:17px;height:17px;margin:0;accent-color:#c4f16b}
+#restore{margin:0;padding:4px 0;width:auto;background:none;border:none;color:#80e3ee;font-size:13px}
+#restore:hover{text-decoration:underline}
+@media(max-width:720px){main{grid-template-columns:minmax(0,360px)}}
 </style>
 <main>
 <div id="preview" aria-hidden="true"></div>
@@ -57,6 +71,17 @@ nav,.row{display:grid;align-items:end;gap:6px;grid-template-columns:36px 1fr 78p
 <label>Duration<select id="seconds"><option value="3">3 seconds</option><option value="6" selected>6 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></label>
 <label>Frame rate<select id="fps"><option>10</option><option>20</option><option selected>25</option><option>50</option></select></label>
 <label class="wide">GIF dimensions<select id="size"><option value="256">256 × 256</option><option value="512" selected>512 × 512</option><option value="1024">1024 × 1024</option></select></label>
+<div class="wide">
+<div class="palette" role="group" aria-label="Sigil colors">
+<label>Rim<input type="color" id="rim"></label>
+<label>Primary<input type="color" id="primary"></label>
+<label>Accent<input type="color" id="secondary"></label>
+<label>Stars<input type="color" id="stars"></label>
+<label>Backdrop<input type="color" id="background"></label>
+</div>
+<div class="options"><label><input type="checkbox" id="transparent">Transparent background</label>
+<button type="button" id="restore">Reset colors</button></div>
+</div>
 <button type="button" id="play">Pause</button><button id="export">Export GIF</button>
 </fieldset>
 <a hidden>Save GIF</a><output aria-live="polite"></output>

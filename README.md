@@ -112,8 +112,10 @@ You should see a circular star chart and a panel labeled **Star sigil**. If the 
 
 1. Click the **date and time** beside **Now**. Pick a day, enter the time down to the second, choose **Local** (your device’s time zone) or **UTC**, and click **Apply**. Changing zones interprets the time you entered in the selected zone. Click **Now** to return to the current moment. The **Seed** is a number that tells the studio which pattern to draw. Save that number if you want to recreate the same motion later.
 2. For your first GIF, leave the settings at **6 seconds**, **25 frames per second**, and **512 × 512 pixels**. Duration controls how long the loop lasts, frame rate controls how often the picture changes, and dimensions control the size of the image.
-3. Click **Export GIF** and wait for **Ready**. If the download doesn’t start automatically, click **Save GIF**.
-4. Open the downloaded `.gif` in your browser to watch it repeat. The background is opaque.
+3. Click a color swatch to change the rim, primary lines, accent lines, stars, or backdrop. **Reset colors** restores the original palette.
+4. For an overlay, check **Transparent background**. The checkerboard shows where your own image or page will show through. It stays out of the GIF. GIF pixels are either fully transparent or fully opaque, so edges can look sharper than the preview.
+5. Click **Export GIF** and wait for **Ready**. If the download doesn’t start automatically, click **Save GIF**.
+6. Open the downloaded `.gif` in your browser to watch it repeat.
 
 ### Ask your AI agent to set it up
 
