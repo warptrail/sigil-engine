@@ -4,7 +4,7 @@
 
 ![Twelve stars moving around a circular dial in a seamless six-second loop](example.gif)
 
-[Try the offline GIF studio](#export-a-looping-gif) · [Use the engine](#use-the-engine)
+[Download and get started](#use-the-engine) · [Copy the AI setup prompt](#ask-your-ai-agent-to-set-it-up)
 
 ## 1. The five mathematical constants
 
@@ -94,17 +94,48 @@ These are symbolic interpretations. The engine uses UTC time and calendar values
 
 > **Sigil Engine is a mathematical instrument that translates the passage of time into evolving constellations. Every second is a new arrangement of the same twelve stars, governed by the mathematics of the moment.**
 
-## Export a looping GIF
-
-Download [Sigil.html](Sigil.html) using GitHub’s **Download raw file** button and open it in a browser. Everything runs locally, including the GIF encoder. No server or installation is required.
-
-1. Choose a seed in Unix seconds or click **Now**.
-2. Pick a duration, frame rate and square size. The default gives you six seconds at 25 fps and 512 × 512 pixels.
-3. Click **Export GIF**. Use **Save GIF** to download another copy.
-
-The preview and export use the same sequence. The background is opaque.
-
 ## Use the engine
+
+**You only need one file and a web browser.** The file contains the whole studio, including the GIF exporter. Once you download it, you can use it offline.
+
+### Download and open Sigil Studio
+
+1. Sign in to GitHub with an account that has access to this private repository. Open [Sigil.html](Sigil.html). If you see computer code, you’re in the right place.
+2. Click the **Download raw file** button (the down arrow above the code). If you already downloaded the whole project as a ZIP, unzip it and find `Sigil.html` inside.
+3. Open your **Downloads** folder and double-click `Sigil.html`. If it opens in a text editor, right-click the file, choose **Open With**, and select your web browser.
+
+You should see a circular star chart and a panel labeled **Star sigil**. If the stars are still, click **Play**.
+
+### Export a looping GIF
+
+1. Click **Now** to start a new pattern. The **Seed** is a number that tells the studio which pattern to draw. Save that number if you want to recreate the same motion later.
+2. For your first GIF, leave the settings at **6 seconds**, **25 frames per second**, and **512 × 512 pixels**. Duration controls how long the loop lasts, frame rate controls how often the picture changes, and dimensions control the size of the image.
+3. Click **Export GIF** and wait for **Ready**. If the download doesn’t start automatically, click **Save GIF**.
+4. Open the downloaded `.gif` in your browser to watch it repeat. The background is opaque.
+
+### Ask your AI agent to set it up
+
+If your AI agent can open a browser and save files on your computer, copy the prompt below into its chat. If GitHub asks you to sign in, do that yourself in the browser.
+
+```text
+Please set up Sigil Studio on my computer and help me make my first looping GIF.
+
+Look for Sigil.html in my Downloads folder first. If it’s missing, use my
+authorized GitHub access to download just that file from
+https://github.com/warptrail/sigil-engine/blob/main/Sigil.html
+using Download raw file. If you need me to sign in or provide the file,
+pause and tell me what to do. Don’t ask me to paste a password or token.
+
+Open the downloaded file in my browser. It works offline, so there’s
+nothing to install. Check that the star chart appears and press Play
+if needed. Export a 6-second GIF at 25 frames per second and 512 × 512
+pixels. Open the GIF in a browser to check that it loops.
+
+Tell me where you saved both files, which seed you used, and how to
+open the studio again and make a different pattern.
+```
+
+### Use the engine in your own code
 
 The geometry in `engine.ts` has no dependencies. Each second has a deterministic twelve-star pose. The final second eases back to the initial pose. Skip the duplicate endpoint when encoding.
 
