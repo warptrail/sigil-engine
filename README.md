@@ -4,7 +4,7 @@
 
 ![Twelve stars moving around a circular dial in a seamless six-second loop](example.gif)
 
-**[Download Sigil Studio (ZIP)](https://github.com/warptrail/sigil-engine/archive/refs/heads/main.zip)** · [Getting started](#use-the-engine) · [Copy the AI setup prompt](#ask-your-ai-agent-to-set-it-up)
+**[Open Sigil Studio](https://warptrail.github.io/sigil-engine/)** · [Download ZIP](https://github.com/warptrail/sigil-engine/archive/refs/heads/main.zip) · [Getting started](#use-the-engine) · [Copy the AI setup prompt](#ask-your-ai-agent-to-set-it-up)
 
 ## 1. The five mathematical constants
 
@@ -96,9 +96,9 @@ These are symbolic interpretations. The engine uses UTC time and calendar values
 
 ## Use the engine
 
-**No GitHub account, installation, or coding experience required.** You only need `Sigil.html` and a web browser. The file contains the whole studio, including the GIF exporter. Once you download it, you can use it offline.
+**[Launch Sigil Studio in your browser](https://warptrail.github.io/sigil-engine/)** and click **Export GIF** to make your first loop. No sign-in, download, or installation is required to start. Your browser renders the animation and creates the GIF locally.
 
-### Download and open Sigil Studio
+### Optional offline copy
 
 1. [Download Sigil Studio (ZIP)](https://github.com/warptrail/sigil-engine/archive/refs/heads/main.zip). The ZIP contains the studio, its source code, and an example GIF.
 2. Open **Downloads**. On Windows, right-click `sigil-engine-main.zip` and choose **Extract All**. On a Mac, double-click the ZIP if your browser hasn’t already unpacked it.
@@ -154,4 +154,4 @@ Supported rates are 10, 20, 25 and 50 fps. Each frame lasts a whole number of GI
 
 ## Development
 
-Use Node.js 24. Run `npm ci`, `npm test` and `npm run build`. Commit the rebuilt `Sigil.html` alongside source changes so it remains ready to download.
+Use Node.js 24. Run `npm ci`, `npm test` and `npm run build`. Commit both generated files with source changes. GitHub Pages serves `docs/index.html` from `main`, and `Sigil.html` is the identical offline copy.
