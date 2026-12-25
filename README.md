@@ -4,7 +4,7 @@
 
 ![Twelve stars moving around a circular dial in a seamless six-second loop](example.gif)
 
-[Download and get started](#use-the-engine) · [Copy the AI setup prompt](#ask-your-ai-agent-to-set-it-up)
+**[Download Sigil Studio (ZIP)](https://github.com/warptrail/sigil-engine/archive/refs/heads/main.zip)** · [Getting started](#use-the-engine) · [Copy the AI setup prompt](#ask-your-ai-agent-to-set-it-up)
 
 ## 1. The five mathematical constants
 
@@ -96,13 +96,15 @@ These are symbolic interpretations. The engine uses UTC time and calendar values
 
 ## Use the engine
 
-**You only need one file and a web browser.** The file contains the whole studio, including the GIF exporter. Once you download it, you can use it offline.
+**No GitHub account, installation, or coding experience required.** You only need `Sigil.html` and a web browser. The file contains the whole studio, including the GIF exporter. Once you download it, you can use it offline.
 
 ### Download and open Sigil Studio
 
-1. Sign in to GitHub with an account that has access to this private repository. Open [Sigil.html](Sigil.html). If you see computer code, you’re in the right place.
-2. Click the **Download raw file** button (the down arrow above the code). If you already downloaded the whole project as a ZIP, unzip it and find `Sigil.html` inside.
-3. Open your **Downloads** folder and double-click `Sigil.html`. If it opens in a text editor, right-click the file, choose **Open With**, and select your web browser.
+1. [Download Sigil Studio (ZIP)](https://github.com/warptrail/sigil-engine/archive/refs/heads/main.zip). The ZIP contains the studio, its source code, and an example GIF.
+2. Open **Downloads**. On Windows, right-click `sigil-engine-main.zip` and choose **Extract All**. On a Mac, double-click the ZIP if your browser hasn’t already unpacked it.
+3. Open the extracted `sigil-engine-main` folder and double-click **Sigil.html**. If it opens in a text editor, right-click the file, choose **Open With**, and select your web browser.
+
+Prefer to download just the studio? Open [Sigil.html](https://github.com/warptrail/sigil-engine/blob/main/Sigil.html) and click **Download raw file** (the down arrow above the code). You can move that single file anywhere and open it offline.
 
 You should see a circular star chart and a panel labeled **Star sigil**. If the stars are still, click **Play**.
 
@@ -115,18 +117,17 @@ You should see a circular star chart and a panel labeled **Star sigil**. If the 
 
 ### Ask your AI agent to set it up
 
-If your AI agent can open a browser and save files on your computer, copy the prompt below into its chat. If GitHub asks you to sign in, do that yourself in the browser.
+If your AI agent can open a browser and save files on your computer, copy the prompt below into its chat.
 
 ```text
 Please set up Sigil Studio on my computer and help me make my first looping GIF.
 
-Look for Sigil.html in my Downloads folder first. If it’s missing, use my
-authorized GitHub access to download just that file from
-https://github.com/warptrail/sigil-engine/blob/main/Sigil.html
-using Download raw file. If you need me to sign in or provide the file,
-pause and tell me what to do. Don’t ask me to paste a password or token.
+Download the public ZIP without signing in:
+https://github.com/warptrail/sigil-engine/archive/refs/heads/main.zip
+Extract it in my Downloads folder and find Sigil.html inside the
+sigil-engine-main folder. Keep any existing copies of my files intact.
 
-Open the downloaded file in my browser. It works offline, so there’s
+Open Sigil.html in my browser. It works offline, so there’s
 nothing to install. Check that the star chart appears and press Play
 if needed. Export a 6-second GIF at 25 frames per second and 512 × 512
 pixels. Open the GIF in a browser to check that it loops.
